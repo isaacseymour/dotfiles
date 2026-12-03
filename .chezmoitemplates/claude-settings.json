@@ -17,6 +17,16 @@
     "command": "{{ .chezmoi.homeDir }}/.bun/bin/ccusage statusline"
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/scripts/link-worktree-deps.sh"
+          }
+        ]
+      }
+    ],
     "SessionEnd": [
       {
         "matcher": "",
