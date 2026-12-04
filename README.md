@@ -56,7 +56,7 @@ The source dir is at `~/me/dotfiles` (configured via
 | `dot_zshrc` | `~/.zshrc` |
 | `dot_zsh/` | `~/.zsh/` |
 | `dot_config/nvim/` | `~/.config/nvim/` |
-| `dot_config/rex/init.lua.tmpl` | `~/.config/rex/init.lua` (appends `dotfiles-private/rex/init.lua` if present) |
+| `dot_config/rex/` | `~/.config/rex/` |
 | `dot_gitconfig.tmpl` | `~/.gitconfig` (templated by arch) |
 | `private_dot_gnupg/` | `~/.gnupg/` (mode 700) |
 | `private_dot_ssh/` | `~/.ssh/` (mode 700) |

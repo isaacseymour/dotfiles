@@ -33,9 +33,3 @@ rex.bind("repeat/ctrl+shift+l", "pane.resize", { direction = "right" })
 
 -- kitty: toggle full screen (~/.config/kitty/kitty.conf:76)
 rex.bind("cmd+enter", "client.window.fullscreen.toggle")
-{{- $privateRex := joinPath .chezmoi.homeDir "me" "dotfiles-private" "rex" "init.lua" }}
-{{- if stat $privateRex }}
-
--- Private overlay from ~/me/dotfiles-private/rex/init.lua
-{{ include $privateRex }}
-{{- end }}

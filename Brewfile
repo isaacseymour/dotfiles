@@ -31,7 +31,7 @@ brew "pam-reattach" # lets Touch ID sudo work inside tmux
 # Apps
 cask "google-chrome"
 cask "cmux"
-cask "rex-app" # terminal multiplexer, config in dot_config/rex
+cask "rex-app" # terminal multiplexer, config in dot_config/rex/init.lua
 cask "linear"
 cask "notion"
 cask "slack"
