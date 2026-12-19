@@ -4,6 +4,11 @@
     "defaultMode": "auto"
   },
   "model": "opus[1m]",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "feedbackDrafts": "off",
   "remoteControlAtStartup": true,
   "worktree": {
@@ -23,6 +28,15 @@
           {
             "type": "command",
             "command": "{{ .chezmoi.homeDir }}/.claude/scripts/link-worktree-deps.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
