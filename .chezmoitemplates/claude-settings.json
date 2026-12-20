@@ -57,7 +57,7 @@
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": false,
     "open-plan-annotator@open-plan-annotator": true,
-    "slack@claude-plugins-official": true,
+    "slack@claude-plugins-official": false,
     "u@toms-claude-plugins": true,
     "worktrunk@worktrunk": true
   },
