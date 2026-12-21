@@ -95,16 +95,20 @@ OnUnitActiveSec=1h
 WantedBy=timers.target
 EOF
 
-# Claude Code won't serve a folder until someone has accepted its trust prompt there.
-trusted() {
+# Remote Control won't start until someone has, at a terminal, trusted the folder and
+# answered "Enable Remote Control?" once.
+ready() {
 	jq -e --arg dir "$(cd "$HOME/work" && pwd -P)" \
-		'.projects[$dir].hasTrustDialogAccepted == true' "$HOME/.claude.json" >/dev/null 2>&1
+		'.remoteDialogSeen == true and .projects[$dir].hasTrustDialogAccepted == true' \
+		"$HOME/.claude.json" >/dev/null 2>&1
 }
-if ! trusted && [ -t 0 ] && [ -t 1 ]; then
-	step "Trust ~/work: accept the prompt, then type /exit"
-	(cd "$HOME/work" && claude) || true
+if ! ready && [ -t 0 ] && [ -t 1 ]; then
+	step "Accept the prompts for ~/work. Once it says Connected, press Ctrl-C to carry on"
+	trap : INT # so Ctrl-C ends Claude, not this script
+	(cd "$HOME/work" && claude remote-control --name devbox --spawn same-dir) || true
+	trap - INT
 fi
-trusted || echo "$HOME/work isn't trusted yet: run 'claude' there once. The service starts by itself after that."
+ready || echo "Remote Control isn't enabled yet: run 'claude remote-control' in $HOME/work once. The service starts by itself after that."
 
 systemctl --user daemon-reload
 systemctl --user enable --now dotfiles-sync.timer claude-rc.service
