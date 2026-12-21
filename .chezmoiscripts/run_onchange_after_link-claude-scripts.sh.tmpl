@@ -6,6 +6,10 @@
 {{- range glob (joinPath $dir "*") }}
 #   {{ base . }}
 {{- end }}
+# and each skill in its claude/skills/:
+{{- range glob (joinPath .chezmoi.homeDir "me" "dotfiles-private" "claude" "skills" "*") }}
+#   skill {{ base . }}
+{{- end }}
 set -e
 
 PRIVATE="$HOME/me/dotfiles-private/claude/scripts"
@@ -19,3 +23,16 @@ for script in "$PRIVATE"/*; do
   ln -sfn "$script" "$target"
   echo "→ Linked ~/.claude/scripts/$(basename "$script")"
 done
+
+SKILLS="$HOME/me/dotfiles-private/claude/skills"
+if [ -d "$SKILLS" ]; then
+  mkdir -p "$HOME/.claude/skills"
+  for skill in "$SKILLS"/*; do
+    [ -d "$skill" ] || continue
+    target="$HOME/.claude/skills/$(basename "$skill")"
+    [ -L "$target" ] && [ "$(readlink "$target")" = "$skill" ] && continue
+    [ -e "$target" ] && [ ! -L "$target" ] && continue  # a real skill of the same name wins
+    ln -sfn "$skill" "$target"
+    echo "→ Linked ~/.claude/skills/$(basename "$skill")"
+  done
+fi
