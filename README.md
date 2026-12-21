@@ -38,6 +38,12 @@ chezmoi init --apply isaacseymour
 renders all templates, and writes the result to `$HOME`. Re-run
 `chezmoi apply` to pick up new commits.
 
+## Linux devbox
+
+`install.sh` applies the parts that work on Linux (Claude, git, tmux and the like, but not
+zsh), pulls and applies both repos every hour, and runs `claude remote-control` for each
+repository in `~/work` as a systemd user service.
+
 ## Day-to-day
 
 | Action | Command |

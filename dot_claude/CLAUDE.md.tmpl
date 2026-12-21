@@ -8,3 +8,7 @@
 # you've cloned it (`gh auth login` → `chezmoi apply` will do the clone),
 # this file will be populated from `~/me/dotfiles-private/claude/CLAUDE.md`.
 {{- end }}
+{{- $devboxClaude := joinPath .chezmoi.homeDir "me" "dotfiles-private" "claude" "CLAUDE.devbox.md" -}}
+{{- if and (ne .chezmoi.os "darwin") (stat $devboxClaude) }}
+{{ include $devboxClaude }}
+{{- end }}

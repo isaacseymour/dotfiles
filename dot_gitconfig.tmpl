@@ -42,10 +42,12 @@
   show = (type diff-highlight > /dev/null 2>&1 && diff-highlight | less -r) || less -r
   diff = (type diff-highlight > /dev/null 2>&1 && diff-highlight | less -r) || less -r
 
+{{ if eq .chezmoi.os "darwin" -}}
 [gpg]
   program = {{ if eq .chezmoi.arch "arm64" }}/opt/homebrew{{ else }}/usr/local{{ end }}/bin/gpg
 
 [commit]
   gpgsign = true
+{{ end -}}
 [rerere]
 	enabled = true

@@ -4,4 +4,19 @@ Makefile
 Brewfile
 mise.toml
 bootstrap.sh
+install.sh
+{{- if ne .chezmoi.os "darwin" }}
+
+# Mac only: these need Homebrew, the Keychain, launchd or a GPG key that isn't there.
+Library
+.gnupg
+.ssh
+.zsh
+.zshrc
+.zprofile
+.config/cmux
+.config/rex
+.local/bin
+.local/share/github-to-linear
+{{- end }}
 .github/
