@@ -41,8 +41,8 @@ renders all templates, and writes the result to `$HOME`. Re-run
 ## Linux devbox
 
 `install.sh` applies the parts that work on Linux (Claude, git, tmux and the like, but not
-zsh), pulls and applies both repos every hour, and runs `claude remote-control` for each
-repository in `~/work` as a systemd user service.
+zsh), pulls and applies both repos every hour, and runs one `claude remote-control` in
+`~/work` as a systemd user service, so a session can work across repositories.
 
 ## Day-to-day
 
